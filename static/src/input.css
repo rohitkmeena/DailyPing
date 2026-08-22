@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@layer components {
+
+  body {
+    background: #f3efe6;
+    color: #242019;
+  }
+
+  .sketch-card {
+    background: rgba(248, 244, 235, 0.92);
+    border: 2px solid #242019;
+    border-radius: 24px;
+    box-shadow: 7px 7px 0 #242019;
+  }
+
+  .sketch-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f8f4eb;
+    border: 2px solid #242019;
+    box-shadow: 4px 4px 0 #242019;
+
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .sketch-button:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 6px 6px 0 #242019;
+  }
+
+  .sketch-button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #242019;
+  }
+
+  .dashboard-widget {
+    transition:
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .dashboard-widget.dragging {
+    z-index: 100;
+    cursor: grabbing;
+    opacity: 0.96;
+    transform: rotate(-0.5deg) scale(1.01);
+    box-shadow: 12px 12px 0 #242019;
+  }
+
+  .layout-unlocked .dashboard-widget {
+    cursor: default;
+  }
+
+  .layout-unlocked .drag-handle {
+    cursor: grab;
+  }
+
+  .drag-handle {
+    border: none;
+    background: transparent;
+    color: #242019;
+    font-size: 1.2rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .drag-handle:hover {
+    transform: scale(1.1);
+  }
+
+  #layout-lock.unlocked {
+    background: #242019;
+    color: #f8f4eb;
+  }
+
+  @media (max-width: 1023px) {
+
+    .dashboard-widget {
+      position: static !important;
+      width: auto !important;
+      height: auto !important;
+    }
+
+    .drag-handle {
+      display: none;
+    }
+  }
+
+}

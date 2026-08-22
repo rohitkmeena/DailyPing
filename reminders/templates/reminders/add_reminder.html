@@ -1,0 +1,918 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    {% if edit_mode %}
+      Edit Task - DailyPing
+    {% else %}
+      Add Task - DailyPing
+    {% endif %}
+  </title>
+
+
+  <!-- Tailwind CSS -->
+  <link
+    rel="stylesheet"
+    href="{% static 'css/output.css' %}"
+  >
+
+</head>
+
+
+<body class="bg-[#e7dfcf] text-[#242019]">
+
+
+  <div class="min-h-screen p-4 md:p-6 lg:p-8">
+
+
+    <!-- =========================
+         TOP NAVIGATION
+    ========================== -->
+
+    <header
+      class="
+        mb-8
+        flex
+        flex-wrap
+        items-center
+        gap-3
+      "
+    >
+
+
+      <!-- SPIDER LOGO -->
+
+      <a
+        href="{% url 'dashboard' %}"
+        class="
+          flex
+          h-16
+          w-16
+          items-center
+          justify-center
+          rounded-full
+          border-2
+          border-[#242019]
+          bg-[#f8f4eb]
+          text-3xl
+          shadow-[4px_4px_0_#242019]
+          transition
+          hover:-translate-y-1
+        "
+      >
+        🕷
+      </a>
+
+
+      <!-- NAVIGATION -->
+
+      <nav
+        class="
+          flex
+          items-center
+          gap-1
+          rounded-[28px]
+          border-2
+          border-[#242019]
+          bg-[#f8f4eb]
+          p-1
+          shadow-[4px_4px_0_#242019]
+        "
+      >
+
+
+        <a
+          href="{% url 'dashboard' %}"
+          class="
+            rounded-2xl
+            px-5
+            py-3
+            font-semibold
+            transition
+            hover:bg-[#e7dfcf]
+          "
+        >
+          Home
+        </a>
+
+
+        <a
+          href="{% url 'add_reminder' %}"
+          class="
+            rounded-2xl
+            bg-[#242019]
+            px-5
+            py-3
+            font-semibold
+            text-[#f8f4eb]
+          "
+        >
+          {% if edit_mode %}
+            Edit Task
+          {% else %}
+            Add Task
+          {% endif %}
+        </a>
+
+
+      </nav>
+
+
+      <!-- PAGE TITLE -->
+
+      <div
+        class="
+          ml-auto
+          flex
+          min-w-[240px]
+          flex-1
+          items-center
+          justify-center
+          rounded-full
+          border-2
+          border-[#242019]
+          bg-[#f8f4eb]
+          px-5
+          py-4
+          font-semibold
+          tracking-[0.15em]
+          shadow-[4px_4px_0_#242019]
+        "
+      >
+        DAILY PING
+      </div>
+
+
+      <!-- BACK -->
+
+      <a
+        href="{% url 'dashboard' %}"
+        class="
+          flex
+          h-14
+          w-14
+          items-center
+          justify-center
+          rounded-full
+          border-2
+          border-[#242019]
+          bg-[#f8f4eb]
+          text-xl
+          shadow-[4px_4px_0_#242019]
+          transition
+          hover:-translate-y-1
+        "
+        title="Back to Dashboard"
+      >
+        ←
+      </a>
+
+
+    </header>
+
+
+
+    <!-- =========================
+         MAIN FORM LAYOUT
+    ========================== -->
+
+    <main
+      class="
+        grid
+        min-h-[700px]
+        grid-cols-1
+        gap-6
+        lg:grid-cols-[1fr_1.2fr_1fr]
+      "
+    >
+
+
+
+      <!-- =====================
+           LEFT INFORMATION
+      ====================== -->
+
+      <section
+        class="
+          flex
+          flex-col
+          justify-between
+          rounded-[35px]
+          border-2
+          border-[#242019]
+          bg-[#f8f4eb]
+          p-8
+          shadow-[6px_6px_0_#242019]
+        "
+      >
+
+
+        <div>
+
+
+          <p
+            class="
+              text-xs
+              font-bold
+              tracking-[0.3em]
+              text-[#70695d]
+            "
+          >
+            DAILYPING
+          </p>
+
+
+          {% if edit_mode %}
+
+
+            <h1
+              class="
+                mt-6
+                text-4xl
+                font-bold
+                leading-tight
+                md:text-5xl
+              "
+            >
+              Edit your
+              <br>
+              task.
+            </h1>
+
+
+            <p
+              class="
+                mt-6
+                max-w-md
+                leading-relaxed
+                text-[#70695d]
+              "
+            >
+              Update your reminder and keep your
+              schedule organized.
+            </p>
+
+
+          {% else %}
+
+
+            <h1
+              class="
+                mt-6
+                text-4xl
+                font-bold
+                leading-tight
+                md:text-5xl
+              "
+            >
+              Add a new
+              <br>
+              task.
+            </h1>
+
+
+            <p
+              class="
+                mt-6
+                max-w-md
+                leading-relaxed
+                text-[#70695d]
+              "
+            >
+              What do you want to remember?
+              Create a reminder and let DailyPing
+              handle the rest.
+            </p>
+
+
+          {% endif %}
+
+
+        </div>
+
+
+
+        <!-- BOTTOM MESSAGE -->
+
+        <div
+          class="
+            mt-10
+            rounded-3xl
+            border-2
+            border-dashed
+            border-[#242019]
+            p-6
+          "
+        >
+
+
+          <p
+            class="
+              text-xs
+              font-bold
+              tracking-widest
+              text-[#70695d]
+            "
+          >
+            REMINDER
+          </p>
+
+
+          <p
+            class="
+              mt-3
+              text-2xl
+              font-bold
+            "
+          >
+            Plan it.
+            <br>
+            Ping it.
+          </p>
+
+
+        </div>
+
+
+      </section>
+
+
+
+      <!-- =====================
+           CENTER SPIDER AREA
+      ====================== -->
+
+      <section
+        class="
+          relative
+          hidden
+          min-h-[700px]
+          items-center
+          justify-center
+          overflow-hidden
+          rounded-[40px]
+          lg:flex
+        "
+      >
+
+
+        <!-- OUTER CIRCLE -->
+
+        <div
+          class="
+            absolute
+            h-[540px]
+            w-[540px]
+            rounded-full
+            border
+            border-[#242019]/20
+          "
+        ></div>
+
+
+        <!-- MIDDLE CIRCLE -->
+
+        <div
+          class="
+            absolute
+            h-[390px]
+            w-[390px]
+            rounded-full
+            border
+            border-[#242019]/20
+          "
+        ></div>
+
+
+        <!-- INNER CIRCLE -->
+
+        <div
+          class="
+            absolute
+            h-[250px]
+            w-[250px]
+            rounded-full
+            border
+            border-[#242019]/20
+          "
+        ></div>
+
+
+        <!-- SPIDER -->
+
+        <div
+          class="
+            relative
+            z-10
+            select-none
+            text-[210px]
+            md:text-[260px]
+          "
+        >
+          🕷
+        </div>
+
+
+        <!-- BRAND -->
+
+        <div
+          class="
+            absolute
+            bottom-10
+            text-center
+          "
+        >
+
+
+          <p
+            class="
+              text-xs
+              font-bold
+              tracking-[0.5em]
+              text-[#70695d]
+            "
+          >
+            DAILY
+          </p>
+
+
+          <h2
+            class="
+              mt-2
+              text-4xl
+              font-bold
+              tracking-[0.2em]
+            "
+          >
+            PING
+          </h2>
+
+
+        </div>
+
+
+      </section>
+
+
+
+      <!-- =====================
+           RIGHT FORM CARD
+      ====================== -->
+
+      <section
+        class="
+          rounded-[35px]
+          border-2
+          border-[#242019]
+          bg-[#f8f4eb]
+          p-6
+          shadow-[6px_6px_0_#242019]
+          md:p-8
+        "
+      >
+
+
+        <!-- FORM HEADER -->
+
+        <div
+          class="
+            mb-7
+            flex
+            items-start
+            justify-between
+            border-b-2
+            border-[#242019]
+            pb-5
+          "
+        >
+
+
+          <div>
+
+
+            <p
+              class="
+                text-xs
+                font-bold
+                tracking-[0.2em]
+                text-[#70695d]
+              "
+            >
+              TASK
+            </p>
+
+
+            <h2
+              class="
+                mt-2
+                text-2xl
+                font-bold
+              "
+            >
+
+              {% if edit_mode %}
+                Update reminder
+              {% else %}
+                Create reminder
+              {% endif %}
+
+            </h2>
+
+
+          </div>
+
+
+          <div class="text-4xl">
+            ✦
+          </div>
+
+
+        </div>
+
+
+
+        <!-- =====================
+             FORM
+        ====================== -->
+
+        <form method="POST">
+
+
+          {% csrf_token %}
+
+
+
+          <!-- TITLE -->
+
+          <div class="mb-5">
+
+
+            <label
+              for="{{ form.title.id_for_label }}"
+              class="
+                mb-2
+                block
+                text-sm
+                font-bold
+              "
+            >
+              Task Title
+            </label>
+
+
+            {{ form.title }}
+
+
+            {% if form.title.errors %}
+
+              <div
+                class="
+                  mt-2
+                  text-sm
+                  font-medium
+                "
+              >
+                {{ form.title.errors }}
+              </div>
+
+            {% endif %}
+
+
+          </div>
+
+
+
+          <!-- DESCRIPTION -->
+
+          <div class="mb-5">
+
+
+            <label
+              for="{{ form.description.id_for_label }}"
+              class="
+                mb-2
+                block
+                text-sm
+                font-bold
+              "
+            >
+              Description
+            </label>
+
+
+            {{ form.description }}
+
+
+            {% if form.description.errors %}
+
+              <div
+                class="
+                  mt-2
+                  text-sm
+                  font-medium
+                "
+              >
+                {{ form.description.errors }}
+              </div>
+
+            {% endif %}
+
+
+          </div>
+
+
+
+          <!-- DATE + TIME -->
+
+          <div
+            class="
+              mb-5
+              grid
+              grid-cols-1
+              gap-5
+              sm:grid-cols-2
+            "
+          >
+
+
+            <!-- DATE -->
+
+            <div>
+
+
+              <label
+                for="{{ form.reminder_date.id_for_label }}"
+                class="
+                  mb-2
+                  block
+                  text-sm
+                  font-bold
+                "
+              >
+                Date
+              </label>
+
+
+              {{ form.reminder_date }}
+
+
+              {% if form.reminder_date.errors %}
+
+                <div
+                  class="
+                    mt-2
+                    text-sm
+                    font-medium
+                  "
+                >
+                  {{ form.reminder_date.errors }}
+                </div>
+
+              {% endif %}
+
+
+            </div>
+
+
+
+            <!-- TIME -->
+
+            <div>
+
+
+              <label
+                for="{{ form.reminder_time.id_for_label }}"
+                class="
+                  mb-2
+                  block
+                  text-sm
+                  font-bold
+                "
+              >
+                Time
+              </label>
+
+
+              {{ form.reminder_time }}
+
+
+              {% if form.reminder_time.errors %}
+
+                <div
+                  class="
+                    mt-2
+                    text-sm
+                    font-medium
+                  "
+                >
+                  {{ form.reminder_time.errors }}
+                </div>
+
+              {% endif %}
+
+
+            </div>
+
+
+          </div>
+
+
+
+          <!-- REPEAT -->
+
+          <div class="mb-6">
+
+
+            <label
+              for="{{ form.repeat_type.id_for_label }}"
+              class="
+                mb-2
+                block
+                text-sm
+                font-bold
+              "
+            >
+              Repeat
+            </label>
+
+
+            {{ form.repeat_type }}
+
+
+          </div>
+
+
+
+          <!-- OPTIONS -->
+
+          <div
+            class="
+              space-y-3
+              border-y
+              border-[#aaa193]
+              py-5
+            "
+          >
+
+
+            <!-- ACTIVE -->
+
+            <div
+              class="
+                flex
+                items-center
+                justify-between
+                gap-4
+              "
+            >
+
+
+              <label
+                for="{{ form.is_active.id_for_label }}"
+                class="
+                  cursor-pointer
+                  text-sm
+                  font-medium
+                "
+              >
+                Enable reminder
+              </label>
+
+
+              {{ form.is_active }}
+
+
+            </div>
+
+
+
+            <!-- TELEGRAM -->
+
+            <div
+              class="
+                flex
+                items-center
+                justify-between
+                gap-4
+              "
+            >
+
+
+              <label
+                for="{{ form.telegram_enabled.id_for_label }}"
+                class="
+                  cursor-pointer
+                  text-sm
+                  font-medium
+                "
+              >
+                Send Telegram notification
+              </label>
+
+
+              {{ form.telegram_enabled }}
+
+
+            </div>
+
+
+          </div>
+
+
+
+          <!-- SAVE BUTTON -->
+
+          <button
+            type="submit"
+            class="
+              mt-7
+              w-full
+              rounded-2xl
+              border-2
+              border-[#242019]
+              bg-[#242019]
+              px-6
+              py-4
+              font-bold
+              text-[#f8f4eb]
+              shadow-[4px_4px_0_#b9b0a1]
+              transition
+              hover:-translate-y-1
+              hover:shadow-[6px_6px_0_#b9b0a1]
+              active:translate-y-0
+            "
+          >
+
+
+            {% if edit_mode %}
+
+              Update Task →
+
+            {% else %}
+
+              Save Task →
+
+            {% endif %}
+
+
+          </button>
+
+
+        </form>
+
+
+      </section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         FLOATING HOME BUTTON
+    ========================== -->
+
+    <a
+      href="{% url 'dashboard' %}"
+      class="
+        fixed
+        bottom-6
+        right-6
+        z-50
+        flex
+        h-14
+        w-14
+        items-center
+        justify-center
+        rounded-full
+        border-2
+        border-[#242019]
+        bg-[#f8f4eb]
+        text-xl
+        shadow-[4px_4px_0_#242019]
+        transition
+        hover:-translate-y-1
+      "
+      title="Back to Dashboard"
+    >
+      ⌂
+    </a>
+
+
+  </div>
+
+
+</body>
+
+</html>

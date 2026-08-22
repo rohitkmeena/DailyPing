@@ -1,0 +1,1078 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>DailyPing</title>
+
+  <link
+    rel="stylesheet"
+    href="{% static 'css/output.css' %}"
+  >
+
+</head>
+
+
+<body>
+
+  <div class="min-h-screen p-4 md:p-6 lg:p-8">
+
+
+    <!-- =========================
+         TOP NAVIGATION
+    ========================== -->
+
+    <header
+      class="
+        mb-8
+        flex
+        flex-wrap
+        items-center
+        gap-3
+      "
+    >
+
+
+      <!-- SPIDER LOGO -->
+
+      <div
+        class="
+          sketch-button
+          h-16
+          w-16
+          rounded-full
+          text-3xl
+        "
+      >
+        🕷
+      </div>
+
+
+      <!-- NAVIGATION -->
+
+      <nav
+        class="
+          flex
+          items-center
+          gap-1
+          rounded-[28px]
+          border-2
+          border-[#242019]
+          bg-[#f8f4eb]
+          p-1
+          shadow-[4px_4px_0_#242019]
+        "
+      >
+
+        <a
+          href="{% url 'dashboard' %}"
+          class="
+            rounded-2xl
+            bg-[#e7dfcf]
+            px-5
+            py-3
+            font-semibold
+            transition
+            hover:-translate-y-0.5
+          "
+        >
+          Home
+        </a>
+                <a
+          href="{% url 'add_reminder' %}"
+          class="
+            rounded-2xl
+            bg-[#e7dfcf]
+            px-5
+            py-3
+            font-semibold
+          "
+        >
+          {% if edit_mode %}
+            Add Task
+          {% else %}
+            Edit Task
+          {% endif %}
+        </a>
+
+
+        <a
+          href="{% url 'add_reminder' %}"
+          class="
+            rounded-2xl
+            px-5
+            py-3
+            text-2xl
+            transition
+            hover:bg-[#e7dfcf]
+          "
+        >
+          +
+        </a>
+
+      </nav>
+
+
+      <!-- SEARCH -->
+
+      <div
+        class="
+          ml-auto
+          flex
+          min-w-[240px]
+          flex-1
+          items-center
+          gap-3
+          rounded-full
+          border-2
+          border-[#242019]
+          bg-[#f8f4eb]
+          px-5
+          py-4
+          shadow-[4px_4px_0_#242019]
+        "
+      >
+
+        <span>
+          🔍
+        </span>
+
+
+        <input
+          type="text"
+          placeholder="Search"
+          class="
+            w-full
+            bg-transparent
+            outline-none
+            placeholder:text-[#777064]
+          "
+        >
+
+      </div>
+
+
+      <!-- MENU -->
+
+      <button
+        class="
+          sketch-button
+          h-14
+          w-14
+          rounded-full
+          text-xl
+        "
+      >
+        •••
+      </button>
+
+
+    </header>
+
+
+
+    <!-- =========================
+         MAIN DASHBOARD
+    ========================== -->
+
+    <main
+      class="
+        grid
+        grid-cols-1
+        gap-6
+        lg:grid-cols-[1fr_1.1fr_1fr]
+      "
+    >
+
+
+      <!-- =====================
+           LEFT COLUMN
+      ====================== -->
+
+      <div class="space-y-6">
+
+
+        <!-- CODING -->
+
+        <section class="sketch-card p-6">
+
+          <div
+            class="
+              mb-5
+              flex
+              items-center
+              justify-between
+              border-b-2
+              border-[#242019]
+              pb-4
+            "
+          >
+
+            <h2 class="font-bold tracking-wider">
+              &lt;/&gt; CODING
+            </h2>
+
+            <span>☰</span>
+
+          </div>
+
+
+          <div class="space-y-5">
+
+
+            <div
+              class="
+                flex
+                items-center
+                justify-between
+                border-b
+                border-[#aaa193]
+                pb-4
+              "
+            >
+
+              <div>
+
+                <p class="font-medium">
+                  ◉ LeetCode Practice
+                </p>
+
+                <p
+                  class="
+                    mt-1
+                    text-sm
+                    text-[#70695d]
+                  "
+                >
+                  Continue coding practice
+                </p>
+
+              </div>
+
+              <span>→</span>
+
+            </div>
+
+
+            <div
+              class="
+                flex
+                items-center
+                justify-between
+              "
+            >
+
+              <div>
+
+                <p class="font-medium">
+                  ◉ DailyPing Development
+                </p>
+
+                <p
+                  class="
+                    mt-1
+                    text-sm
+                    text-[#70695d]
+                  "
+                >
+                  Build something great
+                </p>
+
+              </div>
+
+              <span>→</span>
+
+            </div>
+
+
+          </div>
+
+        </section>
+
+
+
+        <!-- TODAY'S TASKS -->
+
+        <section class="sketch-card p-6">
+
+
+          <!-- HEADER -->
+
+          <div
+            class="
+              mb-5
+              flex
+              items-center
+              justify-between
+              border-b-2
+              border-[#242019]
+              pb-4
+            "
+          >
+
+            <div>
+
+              <p
+                class="
+                  text-xs
+                  font-bold
+                  tracking-[0.2em]
+                  text-[#70695d]
+                "
+              >
+                DAILYPING
+              </p>
+
+              <h2
+                class="
+                  mt-1
+                  text-xl
+                  font-bold
+                "
+              >
+                TODAY'S TASKS
+              </h2>
+
+            </div>
+
+
+            <a
+              href="{% url 'add_reminder' %}"
+              class="
+                sketch-button
+                h-11
+                w-11
+                text-xl
+              "
+            >
+              +
+            </a>
+
+          </div>
+
+
+
+          <!-- PROGRESS -->
+
+          <div class="mb-5">
+
+            <div
+              class="
+                mb-2
+                flex
+                justify-between
+                text-sm
+              "
+            >
+
+              <span>
+                Progress
+              </span>
+
+              <span>
+                {{ completed_count }}/{{ total_count }}
+              </span>
+
+            </div>
+
+
+            <div
+              class="
+                h-3
+                overflow-hidden
+                rounded-full
+                border
+                border-[#242019]
+                bg-[#ddd5c6]
+              "
+            >
+
+              <div
+                id="progress-fill"
+                data-progress="{{ completion_percentage }}"
+                class="
+                  h-full
+                  bg-[#242019]
+                  transition-all
+                  duration-500
+                "
+              ></div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- FILTERS -->
+
+          <div class="mb-5 flex gap-2">
+
+            <a
+              href="?filter=all"
+              class="
+                rounded-lg
+                border
+                border-[#242019]
+                px-3
+                py-2
+                text-sm
+                {% if task_filter == 'all' %}
+                  bg-[#242019]
+                  text-[#f8f4eb]
+                {% endif %}
+              "
+            >
+              All
+            </a>
+
+
+            <a
+              href="?filter=pending"
+              class="
+                rounded-lg
+                border
+                border-[#242019]
+                px-3
+                py-2
+                text-sm
+                {% if task_filter == 'pending' %}
+                  bg-[#242019]
+                  text-[#f8f4eb]
+                {% endif %}
+              "
+            >
+              Pending
+            </a>
+
+
+            <a
+              href="?filter=completed"
+              class="
+                rounded-lg
+                border
+                border-[#242019]
+                px-3
+                py-2
+                text-sm
+                {% if task_filter == 'completed' %}
+                  bg-[#242019]
+                  text-[#f8f4eb]
+                {% endif %}
+              "
+            >
+              Completed
+            </a>
+
+          </div>
+
+
+
+          <!-- TASKS -->
+
+          <div class="space-y-2">
+
+            {% for reminder in reminders %}
+
+
+              <div
+                class="
+                  rounded-xl
+                  border
+                  border-[#242019]
+                  p-4
+                  transition
+                  hover:translate-x-1
+                "
+              >
+
+                <div
+                  class="
+                    flex
+                    items-start
+                    gap-3
+                  "
+                >
+
+
+                  <!-- COMPLETE -->
+
+                  {% if reminder.is_completed %}
+
+                    <div
+                      class="
+                        mt-1
+                        flex
+                        h-6
+                        w-6
+                        shrink-0
+                        items-center
+                        justify-center
+                        rounded
+                        border
+                        border-[#242019]
+                        bg-[#242019]
+                        text-[#f8f4eb]
+                      "
+                    >
+                      ✓
+                    </div>
+
+
+                  {% else %}
+
+                    <form
+                      method="POST"
+                      action="{% url 'complete_reminder' reminder.id %}"
+                    >
+
+                      {% csrf_token %}
+
+                      <button
+                        type="submit"
+                        class="
+                          mt-1
+                          h-6
+                          w-6
+                          rounded
+                          border-2
+                          border-[#242019]
+                        "
+                      >
+                      </button>
+
+                    </form>
+
+
+                  {% endif %}
+
+
+
+                  <!-- TASK CONTENT -->
+
+                  <div class="min-w-0 flex-1">
+
+
+                    <div
+                      class="
+                        flex
+                        items-start
+                        justify-between
+                        gap-3
+                      "
+                    >
+
+                      <div>
+
+                        <h3
+                          class="
+                            font-semibold
+                            {% if reminder.is_completed %}
+                              line-through
+                              opacity-50
+                            {% endif %}
+                          "
+                        >
+                          {{ reminder.title }}
+                        </h3>
+
+
+                        {% if reminder.description %}
+
+                          <p
+                            class="
+                              mt-1
+                              text-sm
+                              text-[#70695d]
+                            "
+                          >
+                            {{ reminder.description }}
+                          </p>
+
+                        {% endif %}
+
+                      </div>
+
+
+                      <span
+                        class="
+                          whitespace-nowrap
+                          text-sm
+                        "
+                      >
+                        {{ reminder.reminder_time }}
+                      </span>
+
+                    </div>
+
+
+
+                    <div
+                      class="
+                        mt-3
+                        flex
+                        items-center
+                        justify-between
+                      "
+                    >
+
+                      <span class="text-xs">
+
+                        {% if reminder.telegram_enabled %}
+
+                          🔔 Telegram
+
+                        {% else %}
+
+                          🔕 Silent
+
+                        {% endif %}
+
+                      </span>
+
+
+                      <div class="flex gap-3">
+
+
+                        <a
+                          href="{% url 'edit_reminder' reminder.id %}"
+                        >
+                          ✎
+                        </a>
+
+
+                        <form
+                          method="POST"
+                          action="{% url 'delete_reminder' reminder.id %}"
+                          onsubmit="return confirm('Delete this task?');"
+                        >
+
+                          {% csrf_token %}
+
+                          <button type="submit">
+                            ×
+                          </button>
+
+                        </form>
+
+
+                      </div>
+
+                    </div>
+
+
+                  </div>
+
+
+                </div>
+
+              </div>
+
+
+            {% empty %}
+
+
+              <div
+                class="
+                  py-12
+                  text-center
+                "
+              >
+
+                <div class="text-5xl">
+                  🕸
+                </div>
+
+                <h3
+                  class="
+                    mt-4
+                    font-semibold
+                  "
+                >
+                  No tasks yet
+                </h3>
+
+                <p
+                  class="
+                    mt-2
+                    text-sm
+                    text-[#70695d]
+                  "
+                >
+                  Your day is completely free.
+                </p>
+
+              </div>
+
+
+            {% endfor %}
+
+          </div>
+
+
+        </section>
+
+      </div>
+
+
+
+      <!-- =====================
+           CENTER SPIDER AREA
+      ====================== -->
+
+      <section
+        class="
+          relative
+          hidden
+          min-h-[700px]
+          overflow-hidden
+          rounded-[40px]
+          lg:flex
+          lg:items-center
+          lg:justify-center
+        "
+      >
+
+
+        <!-- WEB CIRCLES -->
+
+        <div
+          class="
+            absolute
+            h-[540px]
+            w-[540px]
+            rounded-full
+            border
+            border-[#242019]/20
+          "
+        ></div>
+
+
+        <div
+          class="
+            absolute
+            h-[390px]
+            w-[390px]
+            rounded-full
+            border
+            border-[#242019]/20
+          "
+        ></div>
+
+
+        <div
+          class="
+            absolute
+            h-[250px]
+            w-[250px]
+            rounded-full
+            border
+            border-[#242019]/20
+          "
+        ></div>
+
+
+        <!-- SPIDER -->
+
+        <div
+          class="
+            relative
+            z-10
+            select-none
+            text-[210px]
+            md:text-[260px]
+          "
+        >
+          🕷
+        </div>
+
+
+        <!-- BRAND -->
+
+        <div
+          class="
+            absolute
+            bottom-10
+            text-center
+          "
+        >
+
+          <p
+            class="
+              text-xs
+              font-bold
+              tracking-[0.5em]
+              text-[#70695d]
+            "
+          >
+            DAILY
+          </p>
+
+          <h1
+            class="
+              mt-2
+              text-4xl
+              font-bold
+              tracking-[0.2em]
+            "
+          >
+            PING
+          </h1>
+
+        </div>
+
+
+      </section>
+
+
+
+      <!-- =====================
+           RIGHT COLUMN
+      ====================== -->
+
+      <div class="space-y-6">
+
+
+        <!-- PROJECTS -->
+
+        <section class="sketch-card p-6">
+
+          <div
+            class="
+              mb-5
+              flex
+              items-center
+              justify-between
+              border-b-2
+              border-[#242019]
+              pb-4
+            "
+          >
+
+            <h2 class="font-bold">
+              ▣ PROJECTS
+            </h2>
+
+            <span>☰</span>
+
+          </div>
+
+
+          <div class="space-y-4">
+
+            <p>◉ DailyPing</p>
+
+            <p>◉ Portfolio Website</p>
+
+            <p>◉ Coding Practice</p>
+
+            <p>◉ New Ideas</p>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- FOOD -->
+
+        <section class="sketch-card p-6">
+
+          <div
+            class="
+              mb-4
+              flex
+              items-center
+              justify-between
+              border-b-2
+              border-[#242019]
+              pb-4
+            "
+          >
+
+            <h2 class="font-bold">
+              ☕ FOOD
+            </h2>
+
+            <span>☰</span>
+
+          </div>
+
+
+          <p class="text-[#70695d]">
+            Take a break and recharge.
+          </p>
+
+        </section>
+
+
+
+        <!-- NEXT REMINDER -->
+
+        <section class="sketch-card p-6">
+
+          <div
+            class="
+              mb-5
+              flex
+              items-center
+              justify-between
+              border-b-2
+              border-[#242019]
+              pb-4
+            "
+          >
+
+            <h2 class="font-bold">
+              🔔 NEXT REMINDER
+            </h2>
+
+            <span>☰</span>
+
+          </div>
+
+
+          {% if next_reminder %}
+
+
+            <p
+              class="
+                text-5xl
+                font-light
+              "
+            >
+              {{ next_reminder.reminder_time }}
+            </p>
+
+
+            <h3
+              class="
+                mt-5
+                text-xl
+                font-semibold
+              "
+            >
+              {{ next_reminder.title }}
+            </h3>
+
+
+            {% if next_reminder.description %}
+
+              <p
+                class="
+                  mt-2
+                  text-sm
+                  text-[#70695d]
+                "
+              >
+                {{ next_reminder.description }}
+              </p>
+
+            {% endif %}
+
+
+          {% else %}
+
+
+            <div
+              class="
+                py-10
+                text-center
+              "
+            >
+
+              <div class="text-5xl">
+                🕷
+              </div>
+
+              <h3
+                class="
+                  mt-4
+                  font-semibold
+                "
+              >
+                No upcoming reminder
+              </h3>
+
+              <p
+                class="
+                  mt-2
+                  text-sm
+                  text-[#70695d]
+                "
+              >
+                You are all caught up.
+              </p>
+
+            </div>
+
+
+          {% endif %}
+
+
+        </section>
+
+
+      </div>
+
+
+    </main>
+
+
+    <!-- SETTINGS -->
+
+    <a
+      href="{% url 'settings' %}"
+      class="
+        sketch-button
+        fixed
+        bottom-6
+        right-6
+        z-50
+        h-14
+        w-14
+        rounded-full
+        text-xl
+      "
+    >
+      ⚙
+    </a>
+
+
+  </div>
+
+
+  <script>
+
+    const progressFill = document.getElementById(
+      "progress-fill"
+    );
+
+
+    if (progressFill) {
+
+      const progress =
+        progressFill.dataset.progress || 0;
+
+
+      progressFill.style.width =
+        progress + "%";
+
+    }
+
+  </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,758 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>DailyPing Settings</title>
+
+  <!-- Tailwind Output -->
+  <link
+    rel="stylesheet"
+    href="{% static 'css/output.css' %}"
+  >
+
+</head>
+
+
+<body class="bg-[#e7dfcf] text-[#242019]">
+
+
+  <div class="min-h-screen p-4 md:p-6 lg:p-8">
+
+
+    <!-- =========================
+         TOP NAVIGATION
+    ========================== -->
+
+    <header
+      class="
+        mb-8
+        flex
+        flex-wrap
+        items-center
+        gap-3
+      "
+    >
+
+
+      <!-- SPIDER LOGO -->
+
+      <a
+        href="{% url 'dashboard' %}"
+        class="
+          flex
+          h-16
+          w-16
+          items-center
+          justify-center
+          rounded-full
+          border-2
+          border-[#242019]
+          bg-[#f8f4eb]
+          text-3xl
+          shadow-[4px_4px_0_#242019]
+          transition
+          hover:-translate-y-1
+        "
+      >
+        🕷
+      </a>
+
+
+      <!-- NAVIGATION -->
+
+      <nav
+        class="
+          flex
+          items-center
+          gap-1
+          rounded-[28px]
+          border-2
+          border-[#242019]
+          bg-[#f8f4eb]
+          p-1
+          shadow-[4px_4px_0_#242019]
+        "
+      >
+
+        <!-- DASHBOARD -->
+
+        <a
+          href="{% url 'dashboard' %}"
+          class="
+            rounded-2xl
+            px-5
+            py-3
+            font-semibold
+            transition
+            hover:bg-[#e7dfcf]
+          "
+        >
+          Home
+        </a>
+
+
+        <!-- SETTINGS -->
+
+        <a
+          href="{% url 'settings' %}"
+          class="
+            rounded-2xl
+            bg-[#242019]
+            px-5
+            py-3
+            font-semibold
+            text-[#f8f4eb]
+          "
+        >
+          Settings
+        </a>
+
+
+      </nav>
+
+
+      <!-- PAGE NAME -->
+
+      <div
+        class="
+          ml-auto
+          flex
+          min-w-[240px]
+          flex-1
+          items-center
+          justify-center
+          rounded-full
+          border-2
+          border-[#242019]
+          bg-[#f8f4eb]
+          px-5
+          py-4
+          font-semibold
+          tracking-[0.15em]
+          shadow-[4px_4px_0_#242019]
+        "
+      >
+        DAILY PING SETTINGS
+      </div>
+
+
+      <!-- BACK BUTTON -->
+
+      <a
+        href="{% url 'dashboard' %}"
+        class="
+          flex
+          h-14
+          w-14
+          items-center
+          justify-center
+          rounded-full
+          border-2
+          border-[#242019]
+          bg-[#f8f4eb]
+          text-xl
+          shadow-[4px_4px_0_#242019]
+          transition
+          hover:-translate-y-1
+        "
+      >
+        ←
+      </a>
+
+
+    </header>
+
+
+
+    <!-- =========================
+         MAIN SETTINGS LAYOUT
+    ========================== -->
+
+    <main
+      class="
+        grid
+        min-h-[700px]
+        grid-cols-1
+        gap-6
+        lg:grid-cols-[1fr_1.2fr_1fr]
+      "
+    >
+
+
+
+      <!-- =====================
+           LEFT INTRODUCTION
+      ====================== -->
+
+      <section
+        class="
+          flex
+          flex-col
+          justify-between
+          rounded-[35px]
+          border-2
+          border-[#242019]
+          bg-[#f8f4eb]
+          p-8
+          shadow-[6px_6px_0_#242019]
+        "
+      >
+
+
+        <div>
+
+
+          <p
+            class="
+              text-xs
+              font-bold
+              tracking-[0.3em]
+              text-[#70695d]
+            "
+          >
+            SETTINGS
+          </p>
+
+
+          <h1
+            class="
+              mt-6
+              text-4xl
+              font-bold
+              leading-tight
+              md:text-5xl
+            "
+          >
+            Your DailyPing
+            <br>
+            settings.
+          </h1>
+
+
+          <p
+            class="
+              mt-6
+              max-w-md
+              leading-relaxed
+              text-[#70695d]
+            "
+          >
+            Manage how DailyPing connects to Telegram
+            and sends your reminders.
+          </p>
+
+
+        </div>
+
+
+
+        <!-- SETTINGS DECORATION -->
+
+        <div
+          class="
+            mt-10
+            rounded-3xl
+            border-2
+            border-dashed
+            border-[#242019]
+            p-6
+          "
+        >
+
+          <p
+            class="
+              text-xs
+              font-bold
+              tracking-widest
+              text-[#70695d]
+            "
+          >
+            DAILY PING
+          </p>
+
+          <p
+            class="
+              mt-3
+              text-2xl
+              font-bold
+            "
+          >
+            Stay connected.
+            <br>
+            Never forget.
+          </p>
+
+        </div>
+
+
+      </section>
+
+
+
+      <!-- =====================
+           CENTER SPIDER AREA
+      ====================== -->
+
+      <section
+        class="
+          relative
+          hidden
+          min-h-[700px]
+          items-center
+          justify-center
+          overflow-hidden
+          rounded-[40px]
+          lg:flex
+        "
+      >
+
+
+        <!-- WEB CIRCLE 1 -->
+
+        <div
+          class="
+            absolute
+            h-[540px]
+            w-[540px]
+            rounded-full
+            border
+            border-[#242019]/20
+          "
+        ></div>
+
+
+        <!-- WEB CIRCLE 2 -->
+
+        <div
+          class="
+            absolute
+            h-[390px]
+            w-[390px]
+            rounded-full
+            border
+            border-[#242019]/20
+          "
+        ></div>
+
+
+        <!-- WEB CIRCLE 3 -->
+
+        <div
+          class="
+            absolute
+            h-[250px]
+            w-[250px]
+            rounded-full
+            border
+            border-[#242019]/20
+          "
+        ></div>
+
+
+        <!-- SPIDER -->
+
+        <div
+          class="
+            relative
+            z-10
+            select-none
+            text-[210px]
+            md:text-[260px]
+          "
+        >
+          🕷
+        </div>
+
+
+        <!-- TEXT -->
+
+        <div
+          class="
+            absolute
+            bottom-10
+            text-center
+          "
+        >
+
+          <p
+            class="
+              text-xs
+              font-bold
+              tracking-[0.5em]
+              text-[#70695d]
+            "
+          >
+            DAILY
+          </p>
+
+
+          <h2
+            class="
+              mt-2
+              text-4xl
+              font-bold
+              tracking-[0.2em]
+            "
+          >
+            PING
+          </h2>
+
+
+        </div>
+
+
+      </section>
+
+
+
+      <!-- =====================
+           RIGHT SETTINGS CARD
+      ====================== -->
+
+      <section
+        class="
+          flex
+          flex-col
+          rounded-[35px]
+          border-2
+          border-[#242019]
+          bg-[#f8f4eb]
+          p-8
+          shadow-[6px_6px_0_#242019]
+        "
+      >
+
+
+        <!-- HEADER -->
+
+        <div
+          class="
+            flex
+            items-center
+            justify-between
+            border-b-2
+            border-[#242019]
+            pb-5
+          "
+        >
+
+          <div>
+
+            <p
+              class="
+                text-xs
+                font-bold
+                tracking-[0.2em]
+                text-[#70695d]
+              "
+            >
+              TELEGRAM
+            </p>
+
+
+            <h2
+              class="
+                mt-2
+                text-2xl
+                font-bold
+              "
+            >
+              Notifications
+            </h2>
+
+          </div>
+
+
+          <div class="text-4xl">
+            ✈
+          </div>
+
+
+        </div>
+
+
+
+        <!-- TELEGRAM STATUS -->
+
+        <div class="mt-8 flex-1">
+
+
+          {% if telegram_connected %}
+
+
+            <!-- CONNECTED STATUS -->
+
+            <div
+              class="
+                rounded-2xl
+                border-2
+                border-[#242019]
+                bg-[#e7dfcf]
+                p-5
+              "
+            >
+
+
+              <div
+                class="
+                  flex
+                  items-center
+                  gap-3
+                  font-semibold
+                "
+              >
+
+                <span
+                  class="
+                    flex
+                    h-3
+                    w-3
+                    rounded-full
+                    bg-[#242019]
+                  "
+                ></span>
+
+
+                Connected
+
+
+              </div>
+
+
+              <p
+                class="
+                  mt-4
+                  leading-relaxed
+                  text-[#70695d]
+                "
+              >
+                Your Telegram bot is configured and ready
+                to receive reminders.
+              </p>
+
+
+            </div>
+
+
+
+            <!-- TEST MESSAGE -->
+
+            <form
+              method="POST"
+              class="mt-6"
+            >
+
+              {% csrf_token %}
+
+
+              <button
+                type="submit"
+                class="
+                  w-full
+                  rounded-2xl
+                  border-2
+                  border-[#242019]
+                  bg-[#242019]
+                  px-6
+                  py-4
+                  font-bold
+                  text-[#f8f4eb]
+                  shadow-[4px_4px_0_#b9b0a1]
+                  transition
+                  hover:-translate-y-1
+                  hover:shadow-[6px_6px_0_#b9b0a1]
+                "
+              >
+                Send Test Message →
+              </button>
+
+
+            </form>
+
+
+
+            <!-- SUCCESS MESSAGE -->
+
+            {% if test_message_sent %}
+
+              <div
+                class="
+                  mt-5
+                  rounded-xl
+                  border-2
+                  border-[#242019]
+                  p-4
+                  text-sm
+                "
+              >
+
+                ✓ Test message sent successfully.
+
+              </div>
+
+            {% endif %}
+
+
+
+            <!-- ERROR MESSAGE -->
+
+            {% if telegram_error %}
+
+              <div
+                class="
+                  mt-5
+                  rounded-xl
+                  border-2
+                  border-[#242019]
+                  p-4
+                  text-sm
+                "
+              >
+
+                Unable to send the test message.
+                Please check your Telegram connection.
+
+              </div>
+
+            {% endif %}
+
+
+
+          {% else %}
+
+
+            <!-- NOT CONNECTED -->
+
+            <div
+              class="
+                rounded-2xl
+                border-2
+                border-[#242019]
+                p-5
+              "
+            >
+
+
+              <div
+                class="
+                  flex
+                  items-center
+                  gap-3
+                  font-semibold
+                "
+              >
+
+                <span
+                  class="
+                    h-3
+                    w-3
+                    rounded-full
+                    border-2
+                    border-[#242019]
+                  "
+                ></span>
+
+
+                Not connected
+
+
+              </div>
+
+
+              <p
+                class="
+                  mt-4
+                  leading-relaxed
+                  text-[#70695d]
+                "
+              >
+                DailyPing couldn't connect to Telegram.
+              </p>
+
+
+            </div>
+
+
+          {% endif %}
+
+
+        </div>
+
+
+
+        <!-- BOTTOM INFORMATION -->
+
+        <div
+          class="
+            mt-8
+            border-t
+            border-[#aaa193]
+            pt-5
+          "
+        >
+
+          <p
+            class="
+              text-sm
+              leading-relaxed
+              text-[#70695d]
+            "
+          >
+            DailyPing uses Telegram to deliver important
+            reminders directly to you.
+          </p>
+
+        </div>
+
+
+      </section>
+
+
+    </main>
+
+
+    <!-- FLOATING DASHBOARD BUTTON -->
+
+    <a
+      href="{% url 'dashboard' %}"
+      class="
+        fixed
+        bottom-6
+        right-6
+        z-50
+        flex
+        h-14
+        w-14
+        items-center
+        justify-center
+        rounded-full
+        border-2
+        border-[#242019]
+        bg-[#f8f4eb]
+        text-xl
+        shadow-[4px_4px_0_#242019]
+        transition
+        hover:-translate-y-1
+      "
+      title="Back to Dashboard"
+    >
+      ⌂
+    </a>
+
+
+  </div>
+
+
+</body>
+
+</html>

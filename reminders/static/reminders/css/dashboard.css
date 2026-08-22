@@ -1,0 +1,1673 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* ============================= */
+/* BODY                          */
+/* ============================= */
+
+body {
+  min-height: 100vh;
+
+  background: #222;
+
+  color: white;
+
+  font-family: Arial, sans-serif;
+
+  padding: 20px;
+}
+
+
+/* ============================= */
+/* MAIN DASHBOARD GRID           */
+/* ============================= */
+
+.dashboard {
+  height: calc(100vh - 40px);
+
+  display: grid;
+
+  grid-template-columns: 100px 1fr 300px;
+  grid-template-rows: 1fr 300px;
+
+  gap: 12px;
+
+  background: #333;
+
+  padding: 15px;
+
+  border-radius: 25px;
+
+  overflow: hidden;
+}
+
+
+/* ============================= */
+/* SIDEBAR                       */
+/* ============================= */
+
+.sidebar {
+  grid-row: 1 / 3;
+
+  background: #555;
+
+  border-radius: 25px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 20px 10px;
+}
+
+
+/* LOGO */
+
+.logo {
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #666;
+
+  border-radius: 16px;
+
+  overflow: hidden;
+}
+
+
+.logo img {
+  width: 55px;
+  height: 55px;
+
+  object-fit: contain;
+}
+
+
+/* SIDEBAR NAV */
+
+.sidebar-nav {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 15px;
+}
+
+
+.nav-item {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+
+  text-decoration: none;
+
+  font-size: 20px;
+
+  border-radius: 15px;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.nav-item:hover,
+.nav-item.active {
+  background: #777;
+
+  transform: translateY(-2px);
+}
+
+
+/* SETTINGS */
+
+.settings a {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+
+  text-decoration: none;
+
+  font-size: 20px;
+
+  border-radius: 15px;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.settings a:hover {
+  background: #777;
+
+  transform: translateY(-2px);
+}
+
+
+/* ============================= */
+/* MAIN HERO                     */
+/* ============================= */
+
+.main {
+  grid-column: 2;
+  grid-row: 1;
+
+  background: #666;
+
+  border-radius: 30px;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 50px;
+}
+
+
+.main-content {
+  max-width: 600px;
+}
+
+
+/* EYEBROW + LABEL */
+
+.eyebrow,
+.card-label {
+  font-size: 11px;
+
+  letter-spacing: 2px;
+
+  opacity: 0.6;
+
+  margin-bottom: 15px;
+}
+
+
+/* HERO TITLE */
+
+.main h1 {
+  font-size: clamp(40px, 5vw, 72px);
+
+  line-height: 0.95;
+
+  font-weight: 600;
+
+  margin-bottom: 25px;
+}
+
+
+/* HERO DESCRIPTION */
+
+.main-description {
+  max-width: 450px;
+
+  font-size: 16px;
+
+  line-height: 1.6;
+
+  opacity: 0.65;
+}
+
+
+/* ============================= */
+/* RIGHT COLUMN                  */
+/* ============================= */
+
+.right {
+  display: grid;
+
+  grid-template-rows: 70px 1fr;
+
+  gap: 12px;
+
+  min-height: 0;
+}
+
+
+/* ============================= */
+/* QUICK ACTION CARD             */
+/* ============================= */
+
+.top-card {
+  background: #666;
+
+  border-radius: 25px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 15px 20px;
+}
+
+
+.top-card .card-label {
+  margin-bottom: 4px;
+}
+
+
+.top-card h2 {
+  font-size: 16px;
+
+  font-weight: 500;
+}
+
+
+/* ADD BUTTON */
+
+.add-button {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #aaa;
+
+  color: #222;
+
+  text-decoration: none;
+
+  font-size: 25px;
+
+  border-radius: 14px;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+
+.add-button:hover {
+  background: #bbb;
+
+  transform: rotate(90deg);
+}
+
+
+/* ============================= */
+/* NEXT REMINDER CARD            */
+/* ============================= */
+
+.middle-card {
+  background: #aaa;
+
+  color: #222;
+
+  border-radius: 25px;
+
+  padding: 25px;
+
+  overflow: hidden;
+}
+
+
+.middle-card .card-label {
+  color: #222;
+}
+
+
+/* NEXT REMINDER */
+
+.next-reminder {
+  margin-top: 45px;
+}
+
+
+.next-time {
+  font-size: 14px;
+
+  opacity: 0.6;
+
+  margin-bottom: 10px;
+}
+
+
+.next-reminder h2 {
+  font-size: 30px;
+
+  margin-bottom: 10px;
+
+  line-height: 1.1;
+}
+
+
+.next-reminder p {
+  opacity: 0.6;
+
+  line-height: 1.5;
+}
+
+
+/* EMPTY NEXT REMINDER */
+
+.empty-next {
+  margin-top: 60px;
+}
+
+
+.empty-next span {
+  font-size: 35px;
+}
+
+
+.empty-next h2 {
+  margin-top: 15px;
+
+  font-size: 22px;
+
+  line-height: 1.2;
+}
+
+
+.empty-next p {
+  margin-top: 8px;
+
+  opacity: 0.6;
+}
+
+
+/* ============================= */
+/* BOTTOM TASK CARD              */
+/* ============================= */
+
+.bottom-card {
+  background: #666;
+
+  border-radius: 25px;
+
+  padding: 25px;
+
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+
+  scrollbar-color: #777 transparent;
+}
+
+
+/* CHROME / EDGE SCROLLBAR */
+
+.bottom-card::-webkit-scrollbar {
+  width: 6px;
+}
+
+
+.bottom-card::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+.bottom-card::-webkit-scrollbar-thumb {
+  background: #777;
+
+  border-radius: 10px;
+}
+
+
+.bottom-card::-webkit-scrollbar-thumb:hover {
+  background: #888;
+}
+
+
+/* ============================= */
+/* SECTION HEADER                */
+/* ============================= */
+
+.section-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 15px;
+}
+
+
+.section-header h2 {
+  font-size: 24px;
+
+  font-weight: 500;
+}
+
+
+/* TASK COUNT */
+
+.task-count {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #777;
+
+  border-radius: 12px;
+
+  font-size: 14px;
+
+  flex-shrink: 0;
+}
+
+
+/* ============================= */
+/* PROGRESS                      */
+/* ============================= */
+
+.task-progress {
+  margin-top: 6px;
+
+  font-size: 13px;
+
+  opacity: 0.8;
+}
+
+
+.progress-bar {
+  width: 100%;
+
+  max-width: 200px;
+
+  height: 5px;
+
+  margin-top: 12px;
+
+  background: #555;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+}
+
+
+.progress-fill {
+  width: var(--progress);
+
+  height: 100%;
+
+  background: #aaa;
+
+  border-radius: 10px;
+
+  transition: width 0.4s ease;
+}
+
+
+/* ============================= */
+/* TASK FILTERS                  */
+/* ============================= */
+
+.task-filters {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin-bottom: 18px;
+}
+
+
+.task-filters a {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 14px;
+
+  border-radius: 10px;
+
+  color: white;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  text-decoration: none;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.task-filters a:hover {
+  background: rgba(255, 255, 255, 0.15);
+
+  transform: translateY(-1px);
+}
+
+
+.task-filters a.active {
+  background: #222;
+
+  color: white;
+}
+
+
+/* ============================= */
+/* TASK LIST                     */
+/* ============================= */
+
+.tasks {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+
+/* ============================= */
+/* TASK CARD                     */
+/* ============================= */
+
+.task {
+  min-height: 65px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 12px 15px;
+
+  background: #5d5d5d;
+
+  border-radius: 15px;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+
+.task:hover {
+  background: #626262;
+
+  transform: translateY(-1px);
+}
+
+
+/* ============================= */
+/* COMPLETE TASK                 */
+/* ============================= */
+
+.task-check {
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #777;
+}
+
+
+.task-check form {
+  margin: 0;
+}
+
+
+.complete-button {
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #777;
+
+  color: white;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.complete-button:hover {
+  background: #888;
+
+  transform: scale(1.08);
+}
+
+
+.completed-check {
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #aaa;
+
+  color: #222;
+
+  font-size: 15px;
+}
+
+
+/* COMPLETED TASK */
+
+.task-completed {
+  opacity: 0.6;
+}
+
+
+.task-completed .task-info h3 {
+  text-decoration: line-through;
+
+  opacity: 0.7;
+}
+
+
+/* ============================= */
+/* TASK INFORMATION              */
+/* ============================= */
+
+.task-info {
+  flex: 1;
+
+  min-width: 0;
+}
+
+
+.task-info h3 {
+  font-size: 15px;
+
+  font-weight: 500;
+
+  margin-bottom: 4px;
+
+  line-height: 1.3;
+}
+
+
+.task-info p {
+  font-size: 12px;
+
+  line-height: 1.4;
+
+  opacity: 0.5;
+}
+
+
+/* ============================= */
+/* TELEGRAM STATUS               */
+/* ============================= */
+
+.telegram-status {
+  margin-top: 7px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  font-size: 11px;
+
+  opacity: 0.65;
+}
+
+
+/* ============================= */
+/* OVERDUE TASK                  */
+/* ============================= */
+
+.task-overdue {
+  border-left: 3px solid #222;
+}
+
+
+.task-overdue .task-time {
+  font-weight: 700;
+}
+
+
+.overdue-label {
+  display: inline-block;
+
+  margin-top: 8px;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+
+  opacity: 0.65;
+}
+
+
+/* ============================= */
+/* TASK ACTIONS                  */
+/* ============================= */
+
+.task-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  flex-shrink: 0;
+}
+
+
+.task-time {
+  display: flex;
+
+  align-items: center;
+
+  font-size: 12px;
+
+  white-space: nowrap;
+
+  opacity: 0.6;
+}
+
+
+/* EDIT */
+
+.edit-button {
+  color: white;
+
+  text-decoration: none;
+
+  font-size: 17px;
+
+  opacity: 0.4;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.edit-button:hover {
+  opacity: 1;
+
+  transform: translateY(-1px);
+}
+
+
+/* DELETE FORM */
+
+.task-actions form {
+  margin: 0;
+}
+
+
+/* DELETE */
+
+.delete-button {
+  border: none;
+
+  background: transparent;
+
+  color: white;
+
+  font-size: 20px;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  opacity: 0.4;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.delete-button:hover {
+  opacity: 1;
+
+  transform: scale(1.1);
+}
+
+
+/* ============================= */
+/* EMPTY TASKS                   */
+/* ============================= */
+
+.empty-tasks {
+  padding: 25px 0;
+
+  opacity: 0.7;
+}
+
+
+.empty-icon {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #777;
+
+  border-radius: 12px;
+
+  margin-bottom: 12px;
+}
+
+
+.empty-tasks h3 {
+  font-size: 16px;
+
+  margin-bottom: 5px;
+}
+
+
+.empty-tasks p {
+  font-size: 13px;
+
+  opacity: 0.6;
+}
+
+
+/* ============================= */
+/* BOTTOM RIGHT                  */
+/* ============================= */
+
+.bottom-right {
+  background: #666;
+
+  border-radius: 25px;
+
+  padding: 25px;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+
+.bottom-right h2 {
+  font-size: 25px;
+
+  line-height: 1.15;
+
+  font-weight: 500;
+
+  margin-bottom: 15px;
+}
+
+
+.about-text {
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  opacity: 0.6;
+
+  max-width: 220px;
+}
+
+
+.about-symbol {
+  position: absolute;
+
+  right: 20px;
+
+  bottom: 10px;
+
+  font-size: 70px;
+
+  opacity: 0.1;
+}
+
+
+/* ============================= */
+/* SETTINGS PAGE                 */
+/* ============================= */
+
+.setting-status {
+  margin-top: 25px;
+
+  font-size: 18px;
+
+  font-weight: 600;
+}
+
+
+.setting-status span {
+  margin-right: 8px;
+}
+
+
+.test-telegram-button {
+  margin-top: 25px;
+
+  padding: 12px 20px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #222;
+
+  color: white;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+
+.test-telegram-button:hover {
+  background: #111;
+
+  transform: translateY(-2px);
+}
+
+
+.setting-message {
+  margin-top: 15px;
+
+  font-size: 14px;
+}
+
+
+/* ============================= */
+/* TELEGRAM FORM OPTION          */
+/* ============================= */
+
+.telegram-option {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+
+.telegram-checkbox {
+  width: 18px;
+  height: 18px;
+
+  cursor: pointer;
+}
+
+
+.telegram-option label {
+  cursor: pointer;
+
+  font-size: 14px;
+}
+
+
+/* ============================= */
+/* ADD / EDIT FORM PAGE          */
+/* ============================= */
+
+.form-page {
+  min-height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 40px;
+}
+
+
+.form-wrapper {
+  width: 100%;
+
+  max-width: 700px;
+
+  position: relative;
+}
+
+
+/* BACK BUTTON */
+
+.back-button {
+  display: inline-block;
+
+  margin-bottom: 18px;
+
+  color: white;
+
+  text-decoration: none;
+
+  font-size: 14px;
+
+  opacity: 0.7;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.back-button:hover {
+  opacity: 1;
+
+  transform: translateX(-3px);
+}
+
+
+/* FORM CARD */
+
+.form-card {
+  background: #666;
+
+  border-radius: 30px;
+
+  padding: 40px;
+}
+
+
+/* FORM HEADING */
+
+.form-heading {
+  margin-bottom: 35px;
+}
+
+
+.form-heading h1 {
+  font-size: 42px;
+
+  line-height: 1;
+
+  font-weight: 500;
+
+  margin-bottom: 12px;
+}
+
+
+.form-heading > p:last-child {
+  opacity: 0.6;
+
+  font-size: 15px;
+}
+
+
+/* ============================= */
+/* FORM FIELD                    */
+/* ============================= */
+
+.form-field {
+  margin-bottom: 22px;
+}
+
+
+.form-field label {
+  display: block;
+
+  margin-bottom: 9px;
+
+  font-size: 11px;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+
+  opacity: 0.6;
+}
+
+
+/* ============================= */
+/* FORM INPUTS                   */
+/* ============================= */
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width: 100%;
+
+  border: none;
+
+  outline: none;
+
+  background: #555;
+
+  color: white;
+
+  border-radius: 14px;
+
+  padding: 15px 16px;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.form-field input {
+  height: 52px;
+}
+
+
+.form-field textarea {
+  resize: vertical;
+
+  min-height: 110px;
+}
+
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  background: #5c5c5c;
+
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.15);
+}
+
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: white;
+
+  opacity: 0.35;
+}
+
+
+/* DATE + TIME */
+
+.form-row {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 15px;
+}
+
+
+/* ============================= */
+/* ACTIVE CHECKBOX               */
+/* ============================= */
+
+.active-field {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin: 5px 0 25px;
+}
+
+
+.active-field input {
+  width: 18px;
+  height: 18px;
+
+  accent-color: white;
+
+  cursor: pointer;
+}
+
+
+.active-field label {
+  font-size: 13px;
+
+  opacity: 0.7;
+
+  cursor: pointer;
+}
+
+
+/* ============================= */
+/* SAVE BUTTON                   */
+/* ============================= */
+
+.save-button {
+  width: 100%;
+
+  height: 55px;
+
+  border: none;
+
+  border-radius: 15px;
+
+  background: #aaa;
+
+  color: #222;
+
+  font-family: inherit;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.save-button:hover {
+  background: #bbb;
+
+  transform: translateY(-2px);
+}
+
+
+.save-button:active {
+  transform: translateY(0);
+}
+
+
+/* ============================= */
+/* FORM ERRORS                   */
+/* ============================= */
+
+.form-error {
+  margin-top: 6px;
+
+  font-size: 12px;
+
+  color: #ffb3b3;
+}
+
+
+/* ============================= */
+/* MOBILE DASHBOARD              */
+/* ============================= */
+
+@media (max-width: 1000px) {
+
+  .dashboard {
+    grid-template-columns: 85px 1fr 260px;
+  }
+
+
+  .main {
+    padding: 35px;
+  }
+
+
+  .main h1 {
+    font-size: clamp(38px, 5vw, 58px);
+  }
+
+}
+
+
+/* ============================= */
+/* TABLET / MOBILE               */
+/* ============================= */
+
+@media (max-width: 800px) {
+
+  body {
+    padding: 10px;
+  }
+
+
+  .dashboard {
+    height: auto;
+
+    min-height: calc(100vh - 20px);
+
+    grid-template-columns: 1fr;
+
+    grid-template-rows: auto;
+
+    overflow: visible;
+  }
+
+
+  /* SIDEBAR */
+
+  .sidebar {
+    grid-row: auto;
+
+    height: 80px;
+
+    flex-direction: row;
+
+    padding: 10px 20px;
+  }
+
+
+  .sidebar-nav {
+    flex-direction: row;
+
+    gap: 8px;
+  }
+
+
+  .nav-item {
+    width: 42px;
+    height: 42px;
+  }
+
+
+  .settings a {
+    width: 42px;
+    height: 42px;
+  }
+
+
+  .logo {
+    width: 50px;
+    height: 50px;
+  }
+
+
+  .logo img {
+    width: 50px;
+    height: 50px;
+  }
+
+
+  /* MAIN */
+
+  .main {
+    grid-column: auto;
+
+    grid-row: auto;
+
+    min-height: 400px;
+
+    padding: 35px;
+  }
+
+
+  .main h1 {
+    font-size: clamp(40px, 10vw, 60px);
+  }
+
+
+  /* RIGHT */
+
+  .right {
+    grid-column: auto;
+
+    min-height: 400px;
+  }
+
+
+  /* TASK CARD */
+
+  .bottom-card {
+    min-height: 300px;
+  }
+
+}
+
+
+/* ============================= */
+/* SMALL MOBILE                  */
+/* ============================= */
+
+@media (max-width: 600px) {
+
+  body {
+    padding: 8px;
+  }
+
+
+  .dashboard {
+    padding: 10px;
+
+    gap: 10px;
+
+    border-radius: 20px;
+  }
+
+
+  .sidebar {
+    border-radius: 20px;
+
+    padding: 8px 12px;
+  }
+
+
+  .sidebar-nav {
+    gap: 3px;
+  }
+
+
+  .nav-item {
+    width: 38px;
+    height: 38px;
+
+    font-size: 17px;
+  }
+
+
+  .settings a {
+    width: 38px;
+    height: 38px;
+
+    font-size: 17px;
+  }
+
+
+  .logo {
+    width: 45px;
+    height: 45px;
+  }
+
+
+  .logo img {
+    width: 45px;
+    height: 45px;
+  }
+
+
+  .main {
+    min-height: 350px;
+
+    padding: 28px;
+
+    border-radius: 22px;
+  }
+
+
+  .main h1 {
+    font-size: 42px;
+  }
+
+
+  .main-description {
+    font-size: 14px;
+  }
+
+
+  .top-card,
+  .middle-card,
+  .bottom-card {
+    border-radius: 22px;
+  }
+
+
+  .bottom-card {
+    padding: 20px;
+  }
+
+
+  .section-header h2 {
+    font-size: 21px;
+  }
+
+
+  /* TASK */
+
+  .task {
+    gap: 10px;
+
+    padding: 12px;
+  }
+
+
+  .task-actions {
+    gap: 8px;
+  }
+
+
+  .task-time {
+    display: none;
+  }
+
+
+  .telegram-status {
+    font-size: 10px;
+  }
+
+
+  /* FILTERS */
+
+  .task-filters {
+    flex-wrap: wrap;
+  }
+
+
+  .task-filters a {
+    padding: 7px 11px;
+  }
+
+
+  /* FORM */
+
+  .form-page {
+    padding: 20px;
+  }
+
+
+  .form-card {
+    padding: 25px;
+
+    border-radius: 22px;
+  }
+
+
+  .form-heading h1 {
+    font-size: 34px;
+  }
+
+
+  .form-row {
+    grid-template-columns: 1fr;
+
+    gap: 0;
+  }
+
+}
+
+
+/* ============================= */
+/* VERY SMALL SCREENS            */
+/* ============================= */
+
+@media (max-width: 400px) {
+
+  .sidebar {
+    overflow-x: auto;
+  }
+
+
+  .sidebar-nav {
+    margin: 0 5px;
+  }
+
+
+  .main h1 {
+    font-size: 36px;
+  }
+
+
+  .main {
+    min-height: 320px;
+
+    padding: 22px;
+  }
+
+
+  .task-info h3 {
+    font-size: 14px;
+  }
+
+
+  .task-count {
+    width: 34px;
+    height: 34px;
+  }
+
+}
