@@ -33,6 +33,5 @@ urlpatterns = [
   path("complete/<int:reminder_id>/", complete_reminder, name="complete_reminder"),
   path("delete/<int:reminder_id>/", delete_reminder, name="delete_reminder"),
   path("edit/<int:reminder_id>/", edit_reminder, name="edit_reminder"),
-  path(
-  "settings/",settings_view,name="settings",),
+  path("settings/",settings_view,name="settings"),
 ]
